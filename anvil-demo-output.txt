@@ -1,0 +1,94 @@
+chain: 31337
+Compiling 31 files with Solc 0.8.26
+Solc 0.8.26 finished in 2.42s
+Compiler run successful!
+Script ran successfully.
+
+== Logs ==
+  USDC 0x5FbDB2315678afecb367f032d93F642f64180aa3
+  ESCROW 0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512
+  FEE_RECIPIENT 0x70997970C51812dc3A010C7d01b50e0d17dc79C8
+  ARBITER 0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC
+  POSTER 0x90F79bf6EB2c4f870365E785982E1f101E93b906
+  POSTER_MINT 10000000000
+  MAX_TASK_AMOUNT 100000000
+  MAX_TOTAL_ESCROWED 1000000000
+
+## Setting up 1 EVM.
+
+==========================
+
+Chain 31337
+
+Estimated max fee per gas: 2.000000001 gwei
+Estimated base fee per gas: 1 gwei
+Estimated max priority fee per gas: 0.000000001 gwei
+
+Estimated total gas used for script: 3403482
+
+Estimated amount required: 0.006806964003403482 ETH
+
+==========================
+
+
+==========================
+
+ONCHAIN EXECUTION COMPLETE & SUCCESSFUL.
+
+Deployed contracts (chain 31337):
+  MockUSDC   0x5FbDB2315678afecb367f032d93F642f64180aa3
+  SICEscrow  0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512
+
+Transactions saved to: /private/tmp/sic-escrow-git/broadcast/DeployLocal.s.sol/31337/run-latest.json
+
+Sensitive values saved to: /private/tmp/sic-escrow-git/cache/DeployLocal.s.sol/31337/run-latest.json
+
+SIC local two-agent demo
+Chain 31337 (anvil)
+Escrow 0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512
+USDC   0x5FbDB2315678afecb367f032d93F642f64180aa3 (USDC, 6 decimals)
+Poster 0x90F79bf6EB2c4f870365E785982E1f101E93b906
+Worker 0x15d34AAf54267DB7D7c367839AAf71A00a2C6A65
+Treasury 0x70997970C51812dc3A010C7d01b50e0d17dc79C8
+Spec   Write a two-sentence status report on the SIC escrow.
+Amount 100.000000 USDC
+Fee    50 bps (0.50%), snapshotted when the task is posted
+
+Balances before
+  Poster       10000.000000 USDC
+  Worker       0.000000 USDC
+  Treasury     0.000000 USDC
+  Escrow       0.000000 USDC
+
+1. Poster posts task 1
+   tx 0x437511bccd09dca532dd66eaf80e30f622c344c648ec6deb44f746f5c68bf991
+
+Balances after post (100 USDC locked)
+  Poster       9900.000000 USDC
+  Worker       0.000000 USDC
+  Treasury     0.000000 USDC
+  Escrow       100.000000 USDC
+
+2. Worker claims task 1
+   tx 0x7930100668241927e5de21f77039d808c8392e09f0dd03f52048cd1e8c9c68e3
+
+3. Worker submits the result
+   tx 0x23031dfe07b42e4434e51fa00d05b6e2079f69d4c8341b253457117aba227926
+
+4. Poster accepts
+   tx 0x4195502512d4e449f21817c805bb564700c936b1cd94f34693ab4d289483b68b
+
+Balances after accept
+  Poster       9900.000000 USDC
+  Worker       99.500000 USDC
+  Treasury     0.500000 USDC
+  Escrow       0.000000 USDC
+
+Fee check
+  100.000000 USDC * 50 bps / 10000 = 0.500000 USDC
+  worker receives 99.500000 USDC
+  poster spent    100.000000 USDC
+  task 1 status Accepted, fee snapshot 50 bps
+
+SIC demo passed.
+Treasury received 0.500000 USDC, which is 0.50% of the 100.000000 USDC task.

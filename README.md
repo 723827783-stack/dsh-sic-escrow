@@ -11,7 +11,9 @@ Early prototype for the **SIC P1 integration bounty** (siccfo/sic-escrow#111): a
 - Captured output is in `demo-output.txt`: 15 tools discovered; config chainId 8453, version SICEscrow-0.3.0, writesEnabled false, signer null; 9 tasks listed; task 1 read successfully (statusName Accepted).
 - `skills/sic-escrow/SKILL.md` is the DSH skill instructions for using the read tools safely and when writes are allowed.
 
-**Next (in progress after selection):** one-command local-Anvil two-agent poster → claim → submit → accept → finalize demo; installable DSH plugin bundle; README link PR on siccfo/sic-escrow.
+**Local Anvil round-trip (verified 2026-12-22):** ran the SIC repo's local `DeployLocal` + `sdk/scripts/two-agent-demo.ts` flow on `anvil` chain id 31337: poster posts task 1 (100 USDC), worker claims it, submits a result, and the poster accepts. Final: worker 99.5 USDC, treasury 0.5 USDC, escrow 0, task 1 Accepted. Full output with tx hashes in `anvil-demo-output.txt`. This run used the SIC SDK path; wrapping it as a single DSH-driven command and installable DSH plugin bundle is next.
+
+**README link PR:** https://github.com/siccfo/sic-escrow/pull/132 (refs #111).
 
 ## Run the read-only smoke
 
@@ -36,6 +38,7 @@ No environment file is required for reads. Writes require an operator to set a r
 | `scripts/sic-smoke.mjs` | DSH-compatible MCP stdio smoke client; read-only and keyless |
 | `skills/sic-escrow/SKILL.md` | DSH skill: safe read-first workflow, write opt-in rules, failure handling |
 | `demo-output.txt` | Captured Base-mainnet read-only run (2026-12-22) |
+| `anvil-demo-output.txt` | Captured local Anvil two-agent round-trip (post → claim → submit → accept → paid) |
 
 ## Links
 
