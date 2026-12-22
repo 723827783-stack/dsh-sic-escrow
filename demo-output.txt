@@ -1,0 +1,6 @@
+INIT sic-escrow 0.3.0
+TOOLS 15 sic_config,sic_quote,sic_post_task,sic_assign_worker,sic_resolve,sic_claim,sic_submit,sic_accept,sic_dispute,sic_refund,sic_cancel,sic_finalize,sic_read_task,sic_preview_resolve,sic_list_tasks
+CONFIG {"chainId":8453,"escrow":"0x6A156bB17046cb941B79AC7691b242163F98a472","version":"SICEscrow-0.3.0","writesEnabled":false,"signer":null,"maxTaskAmountUsdc":"100.000000","mcpSpendLimitUsdc":"5.000000"}
+TASKS 9
+READ_TASK 1
+{"id":"1","poster":"0xBFCa846b085C94C490488d036735ce903da2FaAa","worker":"0xBeA03Ee7f9FbeA92B5443F3DEedeC2FB7E0c4615","amount":"0","deadline":"1796374112","postedAt":"1796370513","submittedAt":"1796370514","feeBpsSnapshot":50,"status":5,"statusName":"Accepted","specHash":"0xa57b7da32ca17fc41f9008b3dcc3e4ca6901201b8dcae5f2e38c439a12caf2ae","resultHash":"0x14502d3ab34ae28d404da8f6ec0501c6f295f66caa41e122cfa9b1291bc0f9e8","disputeReasonHash":"0x0000000000000000000000000000000000000000000000000000000000000000","amountUsdc":"0.000000"}
